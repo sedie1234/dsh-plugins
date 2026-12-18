@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Paper reader",
+    "description": "Find a paper (Semantic Scholar, arXiv, OpenAlex) or give one (arXiv id, DOI, PDF URL or local PDF). The agent reads it in parts, finds its official code, project page, datasets and key references, and explains it briefly — overview, problem, key idea, results, conclusion and limits — with draw.io diagrams of the method, the paper's own figures, and the PDF and summary open side by side in the right panel. Papers are kept in the workspace folder papers/."
+  }
+}

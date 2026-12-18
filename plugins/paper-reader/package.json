@@ -1,0 +1,17 @@
+{
+  "name": "@local/paper-reader",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Find or take a research paper, read it in parts, find its official code and related work, and explain it with draw.io diagrams, the paper's figures, and the PDF and summary side by side.",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": ["index.js", "lib/*.js", "lib/*.py", "cordis.patch.yml", "locale/*.json", "icon.svg", "README.md"],
+  "engines": { "dsh": "^0.3.0-rc.1" },
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" }
+  }
+}
