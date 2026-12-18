@@ -1,0 +1,8 @@
+{
+  "name": "codex-harness-cli",
+  "private": true,
+  "description": "Pins the Codex CLI that the Codex harness plugin starts. Kept apart from the plugin's own dependencies: DSH tracks a plugin's dependencies by directory and needs a restart when one is replaced, and this binary is started as a process, never imported.",
+  "dependencies": {
+    "@openai/codex": "0.178.0"
+  }
+}

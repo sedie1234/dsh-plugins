@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Panel context",
+    "description": "Ask about what you point at: the shapes or area you select in the Diagram tab, the nodes in the Graph tab, a text or area in a PDF, or a file in the Appended tab appear as chips above the message box and travel with your next ordinary message. The agent receives the selection as it was when you sent (ids, labels, positions, connections, and optionally small images), and the conversation shows it as injected context. × leaves a selection out of one message; Settings → Panel context turns attaching or images off. Adds the panel_selection_get tool."
+  }
+}

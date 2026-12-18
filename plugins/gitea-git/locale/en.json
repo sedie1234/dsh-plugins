@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Git server (Gitea)",
+    "description": "Lets the agent work with repositories on a Gitea server: create, list and delete repositories, clone, pull, fetch and push, publish a local folder, and call any Gitea API endpoint. Several connection profiles (server URL, user, commit author, access token or password) are managed under Settings → Git server (Gitea); the default server URL is editable. Tokens stay in the credential store on this computer and travel only in a per-command header, never to the model, remote URLs or git config. Adds the gitea skill."
+  }
+}

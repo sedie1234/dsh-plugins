@@ -1,0 +1,2 @@
+# Packages that ship with DSH (peerDependencies) are provided by the DSH installation at run time.
+autoInstallPeers: false

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Append sources",
+    "description": "Append reference sources to a session: local folders, git repositories (cloned on this computer), and folders on SSH hosts (read-only). Appended sources appear above the message box and in the Appended tab of the right panel, and the AI is told where to read them. Remote folders are read through ssh_ls, ssh_read, ssh_find and ssh_grep; passwords stay in the credential store on this computer."
+  }
+}

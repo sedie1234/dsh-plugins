@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Diagram canvas (draw.io)",
+    "description": "Draw diagrams together with the agent. The agent draws with the diagram_set tool and the diagram opens in a draw.io editor in the right sidebar (button in the session header). Shapes you draw get their own colour, so the agent can tell your marks from its diagram. Press Share with agent so the agent can read your changes with diagram_get, or press Ask about shapes to select shapes or an area and send a question or request about them, with pictures of the marked part. The editor is loaded from embed.diagrams.net, so it needs an internet connection; diagram data is exchanged with it in your browser. Only the latest diagram of the loaded conversation is shown."
+  }
+}

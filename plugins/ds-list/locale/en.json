@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "ds-list skill",
+    "description": "Adds the ds-list skill. It lists the plugins and skills added to this DeepSeek Harness profile, each with a short description, read from the installed packages when the skill runs."
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "@local/gitea-git",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Git server (Gitea) profiles and repository tools: create, clone, pull, push and the Gitea API, with tokens kept out of the model, URLs and git config.",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": ["index.js", "client.js", "lib/*.js", "cordis.patch.yml", "locale/*.json", "icon.svg"],
+  "engines": { "dsh": "^0.3.0-rc.1" },
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": ["@deepseek-ai/dsh-client-ui-settings"]
+    }
+  }
+}

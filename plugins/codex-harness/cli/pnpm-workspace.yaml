@@ -1,0 +1,2 @@
+# This directory is its own pnpm root: `pnpm install` here installs only the Codex CLI.
+autoInstallPeers: false

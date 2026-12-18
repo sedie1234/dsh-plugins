@@ -1,0 +1,3 @@
+- insert:
+    - id: drawio-canvas
+      name: '@local/drawio-canvas'

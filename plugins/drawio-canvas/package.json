@@ -1,0 +1,26 @@
+{
+  "name": "@local/drawio-canvas",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": ["DRAWIO-LICENSE.txt", "editor.html", "vendor/drawio/", "index.js", "diagram.js", "client.js", "cordis.patch.yml", "locale/*.json", "icon.svg"],
+  "engines": { "dsh": "^0.3.0-rc.1" },
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-chat",
+        "@deepseek-ai/dsh-client-ui-sidebar-right"
+      ]
+    }
+  }
+}

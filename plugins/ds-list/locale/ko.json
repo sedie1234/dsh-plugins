@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "ds-list 스킬",
+    "description": "ds-list 스킬을 추가합니다. 이 DeepSeek Harness 프로필에 추가한 플러그인과 스킬의 목록과 짧은 설명을 보여 줍니다. 스킬을 부를 때마다 설치된 패키지에서 다시 읽습니다."
+  }
+}

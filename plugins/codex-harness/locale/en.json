@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Codex harness",
+    "description": "Runs a conversation on the genuine Codex harness (the Codex CLI app-server; Settings > Codex harness shows its version). Pick a model under \"Codex harness\" in the model picker: Codex then works with its own prompt, tools, sandbox and context in the session's working directory, and its answer streams into the conversation. The models listed are the ones Codex offers your account for this CLI version. Its commands and file changes appear as tool cards (or as compact text, a plugin setting), and its approval requests use the normal approval prompts. Codex can call the DSH tools named in the plugin's tool list (diagram, PDF, present, questions, appended sources, graph and similar by default), and those calls run as normal DSH tool calls, so the right panel updates. The session's permission mode becomes the Codex sandbox and approval policy. Sign in under Settings > Codex harness with ChatGPT, a device code or an API key; the sign-in is shared with the Codex CLI on this computer and usage counts against that account. Limits: Codex slash commands are not available; rewinding or forking a DSH session does not rewind the Codex thread; a session switched to another model and back gives Codex a transcript of what it missed. The Codex binary is large (about 480 MB on disk)."
+  }
+}

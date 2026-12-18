@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Graph view",
+    "description": "Ask the agent for a graph of a project, folder, set of documents, code, or topic (for example with /graph src) and explore it in the Graph tab of the right panel. Nodes are sized by importance and coloured by category; you can zoom, search, filter, switch between force, hierarchical, radial, concentric and grid layouts, and drag nodes. Clicking a node opens a card with its details, a file preview and its neighbours, and jumps to the file, line, URL or linked graph. Graphs and your arrangement are stored per workspace and survive closing the tab and restarting."
+  }
+}

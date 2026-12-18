@@ -1,0 +1,51 @@
+{
+  "name": "@local/codex-harness",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Run DSH conversations on the genuine Codex harness, selectable as a model",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "cli/package.json",
+    "cli/pnpm-lock.yaml",
+    "cli/pnpm-workspace.yaml"
+  ],
+  "engines": {
+    "dsh": "^0.3.0-rc.1"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-llm": ">=0.3.0-0",
+    "@deepseek-ai/schemastery": ">=3.18.0"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/dsh-llm": {
+      "optional": true
+    },
+    "@deepseek-ai/schemastery": {
+      "optional": true
+    }
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-settings"
+      ]
+    }
+  }
+}

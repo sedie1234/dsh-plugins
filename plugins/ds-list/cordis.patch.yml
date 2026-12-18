@@ -1,0 +1,3 @@
+- insert:
+    - id: ds-list
+      name: '@local/ds-list'

@@ -1,0 +1,4 @@
+- insert:
+    - id: codex-harness
+      name: '@local/codex-harness'
+      config: {}

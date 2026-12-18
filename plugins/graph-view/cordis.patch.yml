@@ -1,0 +1,3 @@
+- insert:
+    - id: graph-view
+      name: '@local/graph-view'

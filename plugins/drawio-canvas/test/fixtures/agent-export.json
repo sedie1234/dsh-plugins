@@ -1,0 +1,45 @@
+{
+  "event": "export",
+  "pageVisible": true,
+  "translate": {
+    "x": 1319,
+    "y": 671
+  },
+  "bounds": {
+    "x": 1358.5,
+    "y": 688.6663522034968,
+    "width": 546.9842828911142,
+    "height": 382.8336477965032
+  },
+  "currentPage": 0,
+  "scale": 1,
+  "page": {
+    "x": 1319,
+    "y": 671,
+    "width": 827,
+    "height": 1169
+  },
+  "modelBounds": {
+    "x": 39.5,
+    "y": 17.666352203496785,
+    "width": 546.9842828911142,
+    "height": 382.8336477965032
+  },
+  "containerSize": {
+    "width": 1343,
+    "height": 695,
+    "offsetWidth": 1353,
+    "offsetHeight": 705
+  },
+  "message": {
+    "action": "export",
+    "format": "svg",
+    "asText": true,
+    "border": 10,
+    "scale": 1,
+    "theme": "light",
+    "embedImages": false
+  },
+  "format": "svg",
+  "data": "<svg xmlns=\"http://www.w3.org/2000/svg\" style=\"background: transparent; background-color: transparent; color-scheme: light;\" xmlns:xlink=\"http://www.w3.org/1999/xlink\" version=\"1.1\" width=\"568px\" heig"
+}

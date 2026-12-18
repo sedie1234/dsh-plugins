@@ -1,0 +1,3 @@
+- insert:
+    - id: append-sources
+      name: '@local/append-sources'

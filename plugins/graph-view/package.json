@@ -1,0 +1,31 @@
+{
+  "name": "@local/graph-view",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Interactive graphs of folders, document links, code and topics in the right panel, built by the agent and kept per workspace.",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": ["index.js", "client.js", "lib/*.js", "cordis.patch.yml", "locale/*.json", "icon.svg"],
+  "engines": { "dsh": "^0.3.0-rc.1" },
+  "dependencies": {
+    "cytoscape": "3.33.1",
+    "cytoscape-fcose": "2.2.0"
+  },
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-chat",
+        "@deepseek-ai/dsh-client-ui-sidebar-right"
+      ]
+    }
+  }
+}

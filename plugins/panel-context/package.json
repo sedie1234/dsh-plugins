@@ -1,0 +1,25 @@
+{
+  "name": "@local/panel-context",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Sends what you select in the right panel (Diagram, Graph, PDF, Appended) with your next chat message, shown as chips above the message box.",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": ["index.js", "client.js", "cordis.patch.yml", "locale/*.json", "icon.svg", "README.md"],
+  "engines": { "dsh": "^0.3.0-rc.1" },
+  "peerDependencies": { "@deepseek-ai/dsh-llm": ">=0.3.0-0" },
+  "peerDependenciesMeta": { "@deepseek-ai/dsh-llm": { "optional": true } },
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": ["@deepseek-ai/dsh-client-ui-conversation", "@deepseek-ai/dsh-client-ui-settings"]
+    }
+  }
+}

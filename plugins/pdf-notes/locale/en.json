@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "PDF viewer with notes",
+    "description": "Opens every PDF you click in the conversation, the file tree or a file card in a viewer with notes, instead of the default viewer (the Default viewer button switches back for one file). Drag on a page to mark an area (Mark area), or switch to Select text and drag over words to quote them exactly and press Add note; then save a memo or press Ask agent: the agent receives the page number, the marked text and an image of the marked area. Press Send memos to hand all memos over so the agent can apply them, or press Share notes and tell the agent to read them with pdf_notes_get. The agent can also open a PDF with pdf_open. Notes are kept in this browser. Turn the plugin off to get the default viewer back. The PDF engine (pdf.js) and CJK fonts are loaded from the internet (cdn.jsdelivr.net); the PDF itself is read from the workspace and rendered locally."
+  }
+}

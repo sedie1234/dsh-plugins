@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>draw.io</title>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+	<link rel="stylesheet" type="text/css" href="styles/grapheditor.css">
+	<script src="js/bootstrap.js"></script>
+	<script>
+	// DeepSeek Harness: keep a reference to the editor so the Diagram tab (same origin) can follow the selection.
+	(function()
+	{
+		var original = window.checkAllLoaded;
+		window.checkAllLoaded = function()
+		{
+			if (typeof App !== 'undefined' && App.main != null && !App.__dshHooked)
+			{
+				App.__dshHooked = true;
+				var main = App.main;
+				App.main = function(callback, createUi)
+				{
+					return main.call(this, function(ui)
+					{
+						window.__dshUi = ui;
+						if (callback != null) callback(ui);
+					}, createUi);
+				};
+			}
+			return original.apply(this, arguments);
+		};
+	})();
+	</script>
+</head>
+<body class="geEditor">
+<div id="geInfo"><div id="geStatus"></div></div>
+<script src="js/main.js"></script>
+</body>
+</html>
