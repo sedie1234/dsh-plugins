@@ -17,10 +17,13 @@ DeepSeek Harness(DSH) 데스크톱에 추가해서 쓰는 플러그인 모음입
 | [`plugins/graph-view`](plugins/graph-view) | Graph view | 오른쪽 패널 `Graph` 탭. 사용자가 요청하거나 항목이 너무 많아 그림으로 읽기 어려울 때 쓰는 탐색용 그래프입니다. 폴더 트리, 문서 링크, 코드 import 관계를 그래프로 만들고(`graph_build`), 확대·재배치·필터, 노드 클릭 시 정보 카드와 파일 이동. 고른 노드는 Panel context로 일반 채팅에 붙습니다. 워크스페이스별로 저장됩니다. `graph` 스킬 포함. |
 | [`plugins/gitea-git`](plugins/gitea-git) | Gitea Git | Gitea 접속정보 여러 개 관리(Settings → Git server (Gitea)), 저장소 생성·목록·삭제와 Gitea API, clone·pull·push 등 git 조작. 토큰은 DSH 자격 증명 저장소에만 두고 URL·`.git/config`·AI에게 노출하지 않습니다. `gitea` 스킬 포함. |
 | [`plugins/ds-list`](plugins/ds-list) | ds-list | `ds-list` 스킬: 이 DSH에 추가한 플러그인과 스킬 목록을 짧은 설명과 함께 보여 줍니다. |
+| [`plugins/html-doc`](plugins/html-doc) | HTML·Markdown 문서 | 오른쪽 패널 `Document` 탭에 HTML·MD 문서를 격리된 프레임으로 엽니다. 글·요소·영역을 골라 Panel context로 일반 채팅에 붙이거나 메모를 남기고, AI는 `doc_patch`로 버전을 확인하며 문서 일부를 고칩니다. 파일이 바뀌면 바로 다시 불러옵니다. `doc` 스킬 포함. |
+| [`plugins/canva-mcp`](plugins/canva-mcp) | Canva | Canva 공식 MCP 서버를 연결합니다(Canva 계정 OAuth). 발표 슬라이드·포스터·SNS 이미지를 만들고 고치며 PDF·PNG·PPTX로 내보냅니다. 일부 기능은 Canva Pro 이상. `canva` 스킬 포함. |
+| [`plugins/nano-banana`](plugins/nano-banana) | Nano Banana | Google Gemini 이미지 모델로 이미지를 만들고 고칩니다(참고 이미지·여러 장 합성·글자가 들어간 그림). 결과는 대화에 바로 보이고 파일로 저장됩니다. Google AI Studio API 키 필요(사용량에 따라 Google 요금). `nano-banana` 스킬 포함. |
 
-화면: 각 플러그인 README에 사용 화면이 있습니다 — [Codex harness](plugins/codex-harness/README.md) · [Append](plugins/append-sources/README.md) · [Panel context](plugins/panel-context/README.md) · [Diagram canvas](plugins/drawio-canvas/README.md) · [PDF notes](plugins/pdf-notes/README.md) · [Graph view](plugins/graph-view/README.md) · [Gitea Git](plugins/gitea-git/README.md) · [ds-list](plugins/ds-list/README.md)
+화면: 각 플러그인 README에 사용 화면이 있습니다 — [Codex harness](plugins/codex-harness/README.md) · [Append](plugins/append-sources/README.md) · [Panel context](plugins/panel-context/README.md) · [Diagram canvas](plugins/drawio-canvas/README.md) · [PDF notes](plugins/pdf-notes/README.md) · [Graph view](plugins/graph-view/README.md) · [Gitea Git](plugins/gitea-git/README.md) · [ds-list](plugins/ds-list/README.md) · [HTML·Markdown 문서](plugins/html-doc/README.md) · [Canva](plugins/canva-mcp/README.md) · [Nano Banana](plugins/nano-banana/README.md)
 
-오른쪽 패널과 대화를 오가며 쓰려면 **Panel context**를 Diagram canvas·Graph view·PDF notes·Append와 함께 설치하세요. 없어도 각 플러그인은 따로 동작합니다.
+오른쪽 패널과 대화를 오가며 쓰려면 **Panel context**를 Diagram canvas·Graph view·PDF notes·HTML·Markdown 문서·Append와 함께 설치하세요. 없어도 각 플러그인은 따로 동작합니다.
 
 ## 설치
 

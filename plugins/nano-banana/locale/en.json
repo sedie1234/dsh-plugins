@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Nano Banana (Gemini image)",
+    "description": "Generate and edit images with Google's Gemini image models (Nano Banana): slide visuals, illustrations, photos and images with legible text, edits of an image and combinations of up to 14 reference images. Results are saved as files and shown in the conversation. Enter your Google AI Studio API key in Settings → Nano Banana (Gemini) or import it from a JSON file; the key stays on this computer and the agent never sees it. Calls are billed to your Google account."
+  }
+}

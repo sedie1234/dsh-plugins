@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Canva",
+    "description": "Canva 공식 MCP 서버를 연결해서, 에이전트가 Canva 디자인(특히 발표 슬라이드)을 만들고, 고치고, 찾고, PPTX·PDF·PNG로 내보낼 수 있게 해요. 이 화면의 'Canva 연결'을 누르고 브라우저에서 Canva에 로그인하면 되고, 로그인은 이 컴퓨터에 저장돼요. canva 스킬을 추가해요."
+  }
+}

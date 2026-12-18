@@ -516,8 +516,9 @@ window.__ModuleLoader__.load({
 .pn-pages{position:relative;flex:1 1 auto;min-width:0;min-height:0;overflow:auto;padding:12px 0;background:var(--dsw-alias-bg-layer-2)}
 .pn-page{position:relative;margin:0 auto 12px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.25)}
 .pn-canvas{display:block;width:100%;height:100%}
-.pn-page .textLayer{position:absolute;text-align:initial;inset:0;overflow:clip;opacity:1;line-height:1;-webkit-text-size-adjust:none;text-size-adjust:none;forced-color-adjust:none;transform-origin:0 0;caret-color:CanvasText;z-index:1}
-.pn-page .textLayer :is(span,br){color:transparent;position:absolute;white-space:pre;cursor:text;transform-origin:0% 0%}
+.pn-page .textLayer{position:absolute;text-align:initial;inset:0;overflow:clip;opacity:1;line-height:1;-webkit-text-size-adjust:none;text-size-adjust:none;forced-color-adjust:none;transform-origin:0 0;caret-color:CanvasText;z-index:1;-webkit-user-select:text;user-select:text;pointer-events:auto}
+.pn-page .textLayer :is(span,br){color:transparent;position:absolute;white-space:pre;cursor:text;transform-origin:0% 0%;-webkit-user-select:text;user-select:text}
+.pn-page .textLayer > :not(.markedContent),.pn-page .textLayer .markedContent span:not(.markedContent){z-index:1}
 .pn-page .textLayer span.markedContent{top:0;height:0}
 .pn-page .textLayer ::selection{background:rgba(0,0,255,.25);background:color-mix(in srgb,AccentColor,transparent 75%)}
 .pn-page .textLayer br::selection{background:transparent}
@@ -587,7 +588,7 @@ window.__ModuleLoader__.load({
     }
 
     // -------------------------------------------------------------- page view
-    function PageView({ pdf, pageNum, scale, baseSize, mode, notes, selectedId, draft, pageEls, onMark, onSelect, tr }) {
+    function PageView({ pdf, pageNum, scale, baseSize, mode, notes, selectedId, draft, pending, onAddPending, pageEls, onMark, onSelect, tr }) {
       const markMode = mode === 'area';
       const textMode = mode === 'text';
       const [size, setSize] = useState(null);
@@ -753,6 +754,26 @@ window.__ModuleLoader__.load({
           ? draft.rects.map((r, i) => h('div', { key: 'd' + i, className: 'pn-hl pn-hl-draft', style: boxStyle(r) }))
           : h('div', { className: 'pn-rect pn-rect-draft', style: boxStyle(draft.rect) });
       }
+      // A text selection waiting for "Add note": drawn from its page fractions, so it stays on the
+      // same words after zooming re-renders the text layer and the browser's own selection is gone.
+      const pendingMarks =
+        pending && Array.isArray(pending.rects)
+          ? pending.rects.map((r, i) => h('div', { key: 'p' + i, className: 'pn-hl pn-hl-draft pn-hl-pending', style: boxStyle(r) }))
+          : null;
+      // Its "Add note" pill sits under the end of the selection, in page fractions too.
+      const pendingEnd = pending ? (Array.isArray(pending.rects) && pending.rects.length ? pending.rects[pending.rects.length - 1] : pending.rect) : null;
+      const pendingPill = pendingEnd
+        ? h(
+            'div',
+            {
+              className: 'pn-pill',
+              style: { left: 'max(110px, ' + pct(pendingEnd.x + pendingEnd.w) + ')', top: 'calc(' + pct(pendingEnd.y + pendingEnd.h) + ' + 4px)' },
+              onMouseDown: (e) => e.preventDefault(),
+              onPointerDown: (e) => e.stopPropagation(),
+            },
+            h('button', { type: 'button', className: 'pn-btn pn-btn-primary', onClick: onAddPending }, tr('select.add')),
+          )
+        : null;
       return h(
         'div',
         { ref: wrapRef, className: 'pn-page', style: { width, height, '--scale-factor': scale }, 'data-pdf-page': pageNum },
@@ -770,8 +791,10 @@ window.__ModuleLoader__.load({
           },
           marks,
           draftMarks,
+          pendingMarks,
           drag ? h('div', { className: 'pn-rect pn-rect-draft', style: boxStyle(normRect(drag)) }) : null,
         ),
+        pendingPill,
       );
     }
 
@@ -1415,6 +1438,8 @@ window.__ModuleLoader__.load({
               notes: notesByPage.get(n) || [],
               selectedId,
               draft: draft && draft.page === n ? draft : null,
+              pending: pick && mode === 'text' && pick.page === n ? pick : null,
+              onAddPending: addFromPick,
               pageEls,
               onMark,
               onSelect: selectNote,
@@ -1455,13 +1480,6 @@ window.__ModuleLoader__.load({
                 'div',
                 { ref: scrollRef, className: 'pn-pages', onScroll },
                 pages,
-                pick && mode === 'text'
-                  ? h(
-                      'div',
-                      { className: 'pn-pill', style: { left: pick.left, top: pick.top }, onMouseDown: (e) => e.preventDefault(), onPointerDown: (e) => e.stopPropagation() },
-                      h('button', { type: 'button', className: 'pn-btn pn-btn-primary', onClick: addFromPick }, tr('select.add')),
-                    )
-                  : null,
               )
             : h(
                 'div',

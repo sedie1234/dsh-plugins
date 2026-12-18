@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Nano Banana (Gemini 이미지)",
+    "description": "Google Gemini 이미지 모델(Nano Banana)로 이미지를 만들고 고쳐요. 발표 자료용 그림, 일러스트, 사진, 글자가 들어간 이미지, 기존 이미지 수정, 최대 14장의 참고 이미지 합성을 할 수 있어요. 결과는 파일로 저장되고 대화창에 보여요. Google AI Studio API 키는 설정 → Nano Banana (Gemini)에서 넣거나 JSON 파일에서 가져오고, 이 컴퓨터에만 저장되어 에이전트에게는 보이지 않아요. 호출 비용은 내 Google 계정으로 청구돼요."
+  }
+}

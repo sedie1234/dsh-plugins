@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Document review (HTML · Markdown)",
+    "description": "Open HTML and Markdown files in a right-panel Document tab and review them with the agent. Select text, pick an element or drag an area: the selection goes with your next chat message as a chip. Leave memos and questions on the document; the agent edits the source file with doc_patch (refused if the file changed since it last read it), the tab reloads and highlights the change. Documents render in a sandbox without their scripts."
+  }
+}

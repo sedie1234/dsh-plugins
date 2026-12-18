@@ -1,0 +1,16 @@
+# Canva's official remote MCP server, registered with the DSH MCP manager and authorized with OAuth.
+# Canva offers dynamic client registration and public clients with PKCE, so no client id or secret is needed:
+# the manager registers a client the first time the user presses Connect on the plugin's page.
+- insert:
+    - id: canva-mcp-server
+      name: '@deepseek-ai/dsh-mcp-manager/server'
+      inject: [credentials]
+      config:
+        serverName: canva
+        transport: streamable-http
+        url: https://mcp.canva.com/mcp
+        oauth:
+          credentialKey: mcp-client/canva
+        toolCallTimeoutMs: 300000
+    - id: canva-mcp
+      name: '@local/canva-mcp'
