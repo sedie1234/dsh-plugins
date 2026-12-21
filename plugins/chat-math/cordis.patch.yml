@@ -1,0 +1,3 @@
+- insert:
+    - id: chat-math
+      name: '@local/chat-math'

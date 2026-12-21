@@ -7,6 +7,8 @@ DeepSeek Harness(DSH) 데스크톱에 추가해서 쓰는 플러그인 모음입
 
 ## 플러그인
 
+[Chat Math](plugins/chat-math)는 AI가 대화창에서 분수와 긴 수식을 LaTeX로 쓰도록 안내합니다. `/chat-math`로 이전 수식을 다시 요청할 수 있습니다.
+
 | 폴더 | 이름 | 하는 일 |
 |---|---|---|
 | [`plugins/codex-harness`](plugins/codex-harness) | Codex harness | 모델 선택에 "Codex harness"를 추가합니다. 고르면 대화를 진짜 Codex CLI(app-server)가 자기 프롬프트·도구·샌드박스로 처리하고, 명령·파일 수정은 카드로, 승인은 DSH 승인 창으로 보입니다. Codex가 DSH 도구(다이어그램, PDF, Graph, Append, SSH 읽기 등)를 부르면 일반 DSH 도구 호출로 실행됩니다. Settings → Codex harness에서 로그인합니다. |
